@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { DatasetMetadata } from '../types/company';
+import { LiveWaveBackground } from './LiveWaveBackground';
 
 interface ProjectOverviewProps {
   metadata: DatasetMetadata;
@@ -110,9 +111,10 @@ export function ProjectOverview({ metadata, onTryQuery }: ProjectOverviewProps) 
       {/* Asymmetric Bento Capabilities Grid */}
       <section
         id="capabilities"
-        className="border-t border-slate-200/80 bg-[#F8FAFC]"
+        className="relative border-t border-slate-200/80 bg-[#F8FAFC]"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
+        <LiveWaveBackground variant="section" />
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold text-blue-700">
               Search &amp; Ranking Architecture

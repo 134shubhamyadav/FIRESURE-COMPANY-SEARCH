@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react';
 import type { CompanyRecord, CompanySearchResult } from '../types/company';
+import { LiveWaveBackground } from './LiveWaveBackground';
 import { SearchInput } from './SearchInput';
 
 interface SearchHeroProps {
@@ -57,17 +59,58 @@ export function SearchHero({
   onOpenShortcuts,
   disableGlobalFocusShortcut,
 }: SearchHeroProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof window === 'undefined') return;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    if (prefersReducedMotion || !isFinePointer) return;
+
+    let rafId = 0;
+
+    const handlePointerMove = (event: PointerEvent) => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      const rect = el.getBoundingClientRect();
+      const nx = (event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
+      const ny = (event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+
+      rafId = window.requestAnimationFrame(() => {
+        el.style.setProperty('--parallax-x', `${(nx * -26).toFixed(1)}px`);
+        el.style.setProperty('--parallax-y', `${(ny * -18).toFixed(1)}px`);
+      });
+    };
+
+    const handlePointerLeave = () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        el.style.setProperty('--parallax-x', '0px');
+        el.style.setProperty('--parallax-y', '0px');
+      });
+    };
+
+    el.addEventListener('pointermove', handlePointerMove, { passive: true });
+    el.addEventListener('pointerleave', handlePointerLeave);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      el.removeEventListener('pointermove', handlePointerMove);
+      el.removeEventListener('pointerleave', handlePointerLeave);
+    };
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="search-top"
-      className="relative border-b border-slate-200/80 bg-white"
+      className="relative z-20 border-b border-slate-200/80 bg-white"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-60 [mask-image:linear-gradient(to_bottom,white,transparent)]"
-      />
+      <LiveWaveBackground variant="hero" />
 
-      <div className="relative mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 sm:py-6 lg:px-10 lg:py-7">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 sm:py-6 lg:px-10 lg:py-7">
         <div className="max-w-4xl">
           <p className="text-xs sm:text-[13px] font-medium text-blue-700">
             Corporate Registry Discovery · Client-Side Fuzzy &amp; Exact Index

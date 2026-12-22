@@ -6,6 +6,7 @@ import { CompareTray } from './components/CompareTray';
 import { EmptyState } from './components/EmptyState';
 import { FilterBar, type ResultsLayoutMode } from './components/FilterBar';
 import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
+import { LiveWaveBackground } from './components/LiveWaveBackground';
 import { Navbar } from './components/Navbar';
 import { ProjectOverview } from './components/ProjectOverview';
 import { SearchHero } from './components/SearchHero';
@@ -141,10 +142,11 @@ export default function App() {
   const pinLimitReached = pinnedCompanies.length >= MAX_PINNED_COMPANIES;
 
   return (
-    <div className="min-h-dvh w-full flex flex-col bg-[#F8FAFC] text-slate-900">
+    <div className="relative min-h-dvh w-full flex flex-col bg-[#F8FAFC] text-slate-900">
+      <LiveWaveBackground variant="canvas" />
       <Navbar totalCount={metadata.totalCount} onResetHome={clearAll} />
 
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <SearchHero
           query={query}
           suggestions={autocompleteSuggestions}
@@ -242,7 +244,7 @@ export default function App() {
       </main>
 
       <footer
-        className={`border-t border-slate-200/80 bg-white ${
+        className={`relative z-10 border-t border-slate-200/80 bg-white ${
           pinnedCompanies.length > 0 ? 'pb-24 sm:pb-16' : ''
         }`}
       >
