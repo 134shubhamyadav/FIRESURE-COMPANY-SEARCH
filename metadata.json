@@ -1,0 +1,6 @@
+{
+  "name": "Filesure Company Search",
+  "description": "Typo-tolerant company search across registered company names, previous names, and registration numbers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
