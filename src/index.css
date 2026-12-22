@@ -92,6 +92,93 @@
   contain-intrinsic-size: auto 56px;
 }
 
+@keyframes waveGlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes waveGlideReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes waveBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes orbFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-18px, 14px, 0) scale(0.96);
+  }
+}
+
+@keyframes orbFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-32px, 16px, 0) scale(1.08);
+  }
+  75% {
+    transform: translate3d(20px, -22px, 0) scale(0.95);
+  }
+}
+
+.animate-wave-slow {
+  animation: waveGlide 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-medium {
+  animation: waveGlideReverse 19s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-fast {
+  animation: waveGlide 14s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-bob {
+  animation: waveBob 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-a {
+  animation: orbFloatA 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-b {
+  animation: orbFloatB 21s ease-in-out infinite;
+  will-change: transform;
+}
+
+.parallax-orb-layer {
+  transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
